@@ -1,0 +1,10 @@
+services:
+  order-service:
+    container_name: order-service
+    build: ./
+    ports:
+      - "9090:9090"
+    environment:
+      OTEL_TRACES_EXPORTER: "logging"
+      OTEL_METRICS_EXPORTER: "logging"
+      OTEL_LOGS_EXPORTER: "logging"
