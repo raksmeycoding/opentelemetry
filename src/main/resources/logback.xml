@@ -10,11 +10,11 @@
 
 
     <property name="logback.pattern.console"
-              value="%cyan(%d{yyyy-MM-dd HH:mm:ss.SSS}) %highlight(%-5level) %yellow([%thread]) %green(%logger{30}) %magenta([%X{traceId:-},%X{spanId:-}]) - %msg%n"/>
+              value="%cyan(%d{yyyy-MM-dd HH:mm:ss.SSS}) %highlight(%-5level) %yellow([%thread]) %green(%logger{30}) %magenta([%X{trace_id:-},%X{span_id:-}]) - %msg%n"/>
 
 
     <property name="logback.pattern"
-              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{30} [%X{traceId:-},%X{spanId:-}] - %msg%n"/>
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{30} [%X{trace_id:-},%X{span_id:-}] - %msg%n"/>
 
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
@@ -146,7 +146,7 @@
     <logger name="org.hibernate" level="WARN" />
     <logger name="io.micrometer" level="DEBUG" />
     <logger name="brabe" level="WARM" />
-    <logger name="com.raksmey.dev.tracking" level="DEBUG" />
+    <logger name="com.raksmey.dev.tracking_opentelemetry" level="DEBUG" />
     <logger name="zipkin2" level="DEBUG" />
     <logger name="brave" level="DEBUG"/>
 

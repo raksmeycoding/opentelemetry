@@ -1,11 +1,108 @@
-2025-09-09 17:00:05.902 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 19:48:55.199 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:13:15.939 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:16:47.131 DEBUG [Test worker] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:18:51.246 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:19:13.727 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:35:15.895 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:41:54.427 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:44:38.759 DEBUG [main] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 21:46:13.227 DEBUG [Test worker] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
-2025-09-09 22:07:32.272 DEBUG [Test worker] i.m.c.u.i.l.InternalLoggerFactory [,] - Using SLF4J as the default logging framework
+2025-09-11 09:39:24.293 DEBUG [main] c.r.d.t.TrackingOpentelemetryApplication [,] - Running with Spring Boot v3.4.9, Spring v6.2.10
+2025-09-11 09:45:04.778 DEBUG [main] c.r.d.t.TrackingOpentelemetryApplication [,] - Running with Spring Boot v3.4.9, Spring v6.2.10
+2025-09-11 09:45:29.623 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,7a0a513302774661] - Step one started - data validation
+2025-09-11 09:45:29.766 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,7a0a513302774661] - Step one completed
+2025-09-11 09:45:29.766 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,01b23d24978a14ee] - Step two started - business processing
+2025-09-11 09:45:30.145 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,01b23d24978a14ee] - Step two completed
+2025-09-11 09:45:30.145 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,515fc72142f17895] - Step three started - data persistence
+2025-09-11 09:45:30.430 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,515fc72142f17895] - Step three completed
+2025-09-11 09:45:30.430 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,0f58567b7e969254] - Calling external payment service
+2025-09-11 09:45:30.904 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [5d5701b064fde2584b727e0215dc1299,0f58567b7e969254] - External service call completed
+2025-09-11 09:46:01.278 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,5a6bc22d27f8c2e5] - Step one started - data validation
+2025-09-11 09:46:01.414 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,5a6bc22d27f8c2e5] - Step one completed
+2025-09-11 09:46:01.414 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,a7b96e1377dd77b6] - Step two started - business processing
+2025-09-11 09:46:01.731 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,a7b96e1377dd77b6] - Step two completed
+2025-09-11 09:46:01.731 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,10a32c8929a31f27] - Step three started - data persistence
+2025-09-11 09:46:01.987 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,10a32c8929a31f27] - Step three completed
+2025-09-11 09:46:01.988 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,116b0f687e82fbc5] - Calling external payment service
+2025-09-11 09:46:02.575 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [37cf34d4e4416134e61faafe94ee8c65,116b0f687e82fbc5] - External service call completed
+2025-09-11 15:52:44.503 DEBUG [main] c.r.d.t.TrackingOpentelemetryApplication [,] - Running with Spring Boot v3.4.9, Spring v6.2.10
+2025-09-11 15:53:03.440 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,ed54f1c60b4fc717] - Step one started - data validation
+2025-09-11 15:53:03.596 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,ed54f1c60b4fc717] - Step one completed
+2025-09-11 15:53:03.596 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,0dc54678bde6f452] - Step two started - business processing
+2025-09-11 15:53:04.005 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,0dc54678bde6f452] - Step two completed
+2025-09-11 15:53:04.005 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,c7c4a616a037a8cf] - Step three started - data persistence
+2025-09-11 15:53:04.252 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,c7c4a616a037a8cf] - Step three completed
+2025-09-11 15:53:04.252 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,8108c877570aab6d] - Calling external payment service
+2025-09-11 15:53:04.819 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [3eeff0e9d0ff361f518afef76efac9ea,8108c877570aab6d] - External service call completed
+2025-09-11 15:54:07.665 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,09c9e4f26b6a4bff] - Step one started - data validation
+2025-09-11 15:54:07.823 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,09c9e4f26b6a4bff] - Step one completed
+2025-09-11 15:54:07.823 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,8bb24e5157fed59e] - Step two started - business processing
+2025-09-11 15:54:08.136 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,8bb24e5157fed59e] - Step two completed
+2025-09-11 15:54:08.136 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,ee67ad98806c5b68] - Step three started - data persistence
+2025-09-11 15:54:08.378 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,ee67ad98806c5b68] - Step three completed
+2025-09-11 15:54:08.378 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,b9dccec55794cd37] - Calling external payment service
+2025-09-11 15:54:08.877 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [f812e94394ff37c699eb87a187b5cf3f,b9dccec55794cd37] - External service call completed
+2025-09-11 15:55:05.745 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,c0c5aabb848f7714] - Step one started - data validation
+2025-09-11 15:55:05.877 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,c0c5aabb848f7714] - Step one completed
+2025-09-11 15:55:05.878 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,338b528f938a324a] - Step two started - business processing
+2025-09-11 15:55:06.190 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,338b528f938a324a] - Step two completed
+2025-09-11 15:55:06.190 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,c0fe727c34dfae5e] - Step three started - data persistence
+2025-09-11 15:55:06.481 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,c0fe727c34dfae5e] - Step three completed
+2025-09-11 15:55:06.481 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,9aa482843fcc4b5b] - Calling external payment service
+2025-09-11 15:55:07.020 DEBUG [http-nio-8080-exec-7] c.r.d.t.c.DemoController [cbb3d64dc17c28d766d8838be3f5b563,9aa482843fcc4b5b] - External service call completed
+2025-09-11 15:55:10.532 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,bde6726cb82d5771] - Step one started - data validation
+2025-09-11 15:55:10.696 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,bde6726cb82d5771] - Step one completed
+2025-09-11 15:55:10.697 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,c8132d182439dcef] - Step two started - business processing
+2025-09-11 15:55:11.096 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,c8132d182439dcef] - Step two completed
+2025-09-11 15:55:11.096 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,ff72b02e79f2bd5e] - Step three started - data persistence
+2025-09-11 15:55:11.416 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,ff72b02e79f2bd5e] - Step three completed
+2025-09-11 15:55:11.416 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,d9aea94bec8ca3e5] - Calling external payment service
+2025-09-11 15:55:11.987 DEBUG [http-nio-8080-exec-8] c.r.d.t.c.DemoController [2cbfe45c47cb0b8c92e6dae759d7d6bd,d9aea94bec8ca3e5] - External service call completed
+2025-09-11 15:56:01.339 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,0c73a58bef568a74] - Step one started - data validation
+2025-09-11 15:56:01.476 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,0c73a58bef568a74] - Step one completed
+2025-09-11 15:56:01.476 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,95aadab074a34e7e] - Step two started - business processing
+2025-09-11 15:56:01.875 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,95aadab074a34e7e] - Step two completed
+2025-09-11 15:56:01.875 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,3d16c65835792b42] - Step three started - data persistence
+2025-09-11 15:56:02.179 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,3d16c65835792b42] - Step three completed
+2025-09-11 15:56:02.179 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,5763491df2cc0551] - Calling external payment service
+2025-09-11 15:56:02.750 DEBUG [http-nio-8080-exec-9] c.r.d.t.c.DemoController [a730294e2403d8c597e2c4c95491842e,5763491df2cc0551] - External service call completed
+2025-09-11 15:56:04.976 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,860aefb39a2187be] - Step one started - data validation
+2025-09-11 15:56:05.109 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,860aefb39a2187be] - Step one completed
+2025-09-11 15:56:05.109 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,c6e1725c06deb050] - Step two started - business processing
+2025-09-11 15:56:05.455 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,c6e1725c06deb050] - Step two completed
+2025-09-11 15:56:05.455 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,2f323e52d1a696c7] - Step three started - data persistence
+2025-09-11 15:56:05.714 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,2f323e52d1a696c7] - Step three completed
+2025-09-11 15:56:05.715 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,f1aca00bef5ad239] - Calling external payment service
+2025-09-11 15:56:06.282 DEBUG [http-nio-8080-exec-2] c.r.d.t.c.DemoController [27e895014c1b2f30c5e13a08b38bb39c,f1aca00bef5ad239] - External service call completed
+2025-09-11 15:56:09.847 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,4151e7bf1b03cade] - Step one started - data validation
+2025-09-11 15:56:09.988 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,4151e7bf1b03cade] - Step one completed
+2025-09-11 15:56:09.988 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,f8b0e57c32305b1a] - Step two started - business processing
+2025-09-11 15:56:10.342 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,f8b0e57c32305b1a] - Step two completed
+2025-09-11 15:56:10.343 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,ca075b0d3d5ddf3a] - Step three started - data persistence
+2025-09-11 15:56:10.670 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,ca075b0d3d5ddf3a] - Step three completed
+2025-09-11 15:56:10.671 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,13d48ee78b66e015] - Calling external payment service
+2025-09-11 15:56:11.270 DEBUG [http-nio-8080-exec-5] c.r.d.t.c.DemoController [aac56201c544277f61e64f22a004b86d,13d48ee78b66e015] - External service call completed
+2025-09-11 15:57:12.464 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,8a47b34e12f2f83f] - Step one started - data validation
+2025-09-11 15:57:12.594 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,8a47b34e12f2f83f] - Step one completed
+2025-09-11 15:57:12.594 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,02183846964a1152] - Step two started - business processing
+2025-09-11 15:57:12.963 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,02183846964a1152] - Step two completed
+2025-09-11 15:57:12.963 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,c4a7224b54f94db4] - Step three started - data persistence
+2025-09-11 15:57:13.254 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,c4a7224b54f94db4] - Step three completed
+2025-09-11 15:57:13.255 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,6c1b02f52290e34f] - Calling external payment service
+2025-09-11 15:57:13.740 DEBUG [http-nio-8080-exec-10] c.r.d.t.c.DemoController [e008c272add036937dfed74fd2f1cbe6,6c1b02f52290e34f] - External service call completed
+2025-09-11 15:57:52.558 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,160fcef100a963d3] - Step one started - data validation
+2025-09-11 15:57:52.705 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,160fcef100a963d3] - Step one completed
+2025-09-11 15:57:52.705 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,82d238ff5f43b405] - Step two started - business processing
+2025-09-11 15:57:53.063 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,82d238ff5f43b405] - Step two completed
+2025-09-11 15:57:53.063 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,d1437a6a9b206077] - Step three started - data persistence
+2025-09-11 15:57:53.350 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,d1437a6a9b206077] - Step three completed
+2025-09-11 15:57:53.350 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,91560b75e44e87d8] - Calling external payment service
+2025-09-11 15:57:53.973 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [086e2ebbf62dee9af9fbf7e81c7bf466,91560b75e44e87d8] - External service call completed
+2025-09-11 16:00:31.778 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,1ef8d638e76bbe1e] - Step one started - data validation
+2025-09-11 16:00:31.949 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,1ef8d638e76bbe1e] - Step one completed
+2025-09-11 16:00:31.949 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,c0e6ca1387e4444b] - Step two started - business processing
+2025-09-11 16:00:32.339 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,c0e6ca1387e4444b] - Step two completed
+2025-09-11 16:00:32.339 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,e90ffc962f2ebe25] - Step three started - data persistence
+2025-09-11 16:00:32.580 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,e90ffc962f2ebe25] - Step three completed
+2025-09-11 16:00:32.581 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,24353a64c940914f] - Calling external payment service
+2025-09-11 16:00:33.080 DEBUG [http-nio-8080-exec-3] c.r.d.t.c.DemoController [0a8956e21a55db09b065bb3be862f8c8,24353a64c940914f] - External service call completed
+2025-09-11 16:01:34.693 DEBUG [main] c.r.d.t.TrackingOpentelemetryApplication [,] - Running with Spring Boot v3.4.9, Spring v6.2.10
+2025-09-11 16:02:23.671 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,c1c26f1bc00bf36d] - Step one started - data validation
+2025-09-11 16:02:23.806 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,c1c26f1bc00bf36d] - Step one completed
+2025-09-11 16:02:23.806 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,e8faca5498acc4cd] - Step two started - business processing
+2025-09-11 16:02:24.210 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,e8faca5498acc4cd] - Step two completed
+2025-09-11 16:02:24.210 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,40660e339e882d78] - Step three started - data persistence
+2025-09-11 16:02:24.495 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,40660e339e882d78] - Step three completed
+2025-09-11 16:02:24.495 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,fc9ab5ae787ee2f6] - Calling external payment service
+2025-09-11 16:02:25.016 DEBUG [http-nio-8080-exec-1] c.r.d.t.c.DemoController [e8dc8f1863f64f65c3508dd570f16030,fc9ab5ae787ee2f6] - External service call completed

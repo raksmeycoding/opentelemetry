@@ -1,10 +1,124 @@
 services:
-  order-service:
-    container_name: order-service
+  tracking-opentelemetry:
+    container_name: tracking-opentelemetry
     build: ./
     ports:
-      - "9090:9090"
+      - "8080:8080"
     environment:
-      OTEL_TRACES_EXPORTER: "logging"
-      OTEL_METRICS_EXPORTER: "logging"
-      OTEL_LOGS_EXPORTER: "logging"
+      # Spring specific
+      SPRING_PROFILES_ACTIVE: "${SPRING_PROFILE:-dev}"
+
+      # Database - ✅ Connect to postgres container
+      DB_URL: "jdbc:postgresql://postgres:5432/postgres"
+
+      DB_USER: "username"
+      DB_PASSWORD: "password"
+
+      # ✅ CORRECT Java agent path (ensure file exists in image)
+#      JAVA_OPTS: "-javaagent:/app/agent/opentelemetry-javaagent.jar"
+
+      # OpenTelemetry
+      OTEL_SERVICE_NAME: "${SERVICE_NAME:-tracking-opentelemetry}"
+      OTEL_TRACES_EXPORTER: "${TRACES_EXPORTER:-otlp}"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"                # ✅ explicitly gRPC
+      # ✅ CORRECT - Modern OTLP protocol
+
+      # OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4317"
+
+      OTEL_METRICS_EXPORTER: "${METRICS_EXPORTER:-none}"
+      OTEL_LOGS_EXPORTER: "${LOGS_EXPORTER:-none}"
+
+
+      # Performance optimizations
+      OTEL_BSP_SCHEDULE_DELAY: "5000"
+      OTEL_BSP_MAX_QUEUE_SIZE: "2048"
+      OTEL_BSP_MAX_EXPORT_BATCH_SIZE: "512"
+      OTEL_BSP_EXPORT_TIMEOUT: "30000"
+
+      # Additional OTEL options
+      OTEL_PROPAGATORS: "${PROPAGATORS:-tracecontext,baggage}"
+      OTEL_TRACES_SAMPLER: "${TRACES_SAMPLER:-parentbased_always_on}"
+#      OTEL_RESOURCE_ATTRIBUTES: "${RESOURCE_ATTRIBUTES:-}"
+    depends_on:
+      - postgres
+      - jaeger
+      - grafana
+      - prometheus
+      - otel-collector
+    networks:
+      - observability-net
+
+  # OpenTelemetry Collector
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.96.0
+    container_name: otel-collector
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    networks:
+      - observability-net
+    restart: unless-stopped
+
+
+  # Observability Backend
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true   # ✅ Required for OTLP
+    ports:
+      - "16686:16686"  # Jaeger Web UI
+    # comment out this port below because now our app communication with collector instead
+    #  - "4317:4317"    # OTLP gRPC receiver (Primary OpenTelemetry endpoint)
+    #  - "4318:4318"    # OTLP HTTP receiver (Alternative endpoint)
+      - "14250:14250"   # Jaeger gRPC (old)
+      - "14268:14268"   # Jaeger HTTP (old)
+    networks:
+      - observability-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - observability-net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - observability-net
+
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: opentelemetry
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    networks:
+      - observability-net
+
+networks:
+  observability-net:
+    driver: bridge
+    external: true
+
+volumes:
+  postgres_data:

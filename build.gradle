@@ -37,11 +37,17 @@ dependencies {
 	// Other
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
 	implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
-	agent "io.opentelemetry.javaagent:opentelemetry-javaagent:1.32.0"
+//	agent "io.opentelemetry.javaagent:opentelemetry-javaagent:1.32.0"
+	runtimeOnly 'org.postgresql:postgresql'
+// https://mvnrepository.com/artifact/io.opentelemetry.instrumentation/opentelemetry-logback-mdc-1.0
+//	runtimeOnly 'io.opentelemetry.instrumentation:opentelemetry-logback-mdc-1.0:2.19.0-alpha'
 
 	// ✅ OPEN TELEMETRY - Use the starter only
+	// ✅ OpenTelemetry - PRODUCTION GRADE
+	agent "io.opentelemetry.javaagent:opentelemetry-javaagent:2.9.0" // Latest stable
+//	implementation 'io.opentelemetry.instrumentation:opentelemetry-annotations:2.9.0'
 	implementation("io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter")
-	implementation 'org.springframework.boot:spring-boot-starter-actuator' // ✅ ADDED
+//	implementation 'org.springframework.boot:spring-boot-starter-actuator' // ✅ ADDED
 
 }
 
@@ -52,18 +58,47 @@ dependencyManagement {
 	}
 }
 
-task copyAgent(type: Copy) {
-	from configurations.agent {
-		rename "opentelemetry-javaagent-.*\\.jar", "opentelemetry-javaagent.jar"
-	}
+tasks.register('downloadAgent', Copy) {
+	from configurations.agent
 	into layout.buildDirectory.dir("agent")
+	rename { String filename ->
+		"opentelemetry-javaagent.jar"
+	}
 }
 
 bootJar {
-	dependsOn copyAgent
-
+	dependsOn downloadAgent
 	archiveFileName = "app.jar"
 }
+
+// ✅ Production run task
+//tasks.register('runWithOtel', JavaExec) {
+//	dependsOn bootJar, downloadAgent
+//	classpath = sourceSets.main.runtimeClasspath
+//	mainClass = 'com.raksmey.dev.tracking_opentelemetry.TrackingOpentelemetryApplication'
+//	jvmArgs = [
+//			"-javaagent:${layout.buildDirectory.get()}/agent/opentelemetry-javaagent.jar",
+//			"-Dotel.service.name=tracking-opentelemetry",
+//			"-Dotel.traces.exporter=otlp",
+//			"-Dotel.metrics.exporter=none",
+//			"-Dotel.logs.exporter=none",
+//			"-Dotel.exporter.otlp.endpoint=http://localhost:4317",
+//			"-Dotel.javaagent.debug=false"
+//	]
+//}
+
+//task copyAgent(type: Copy) {
+//	from configurations.agent {
+//		rename "opentelemetry-javaagent-.*\\.jar", "opentelemetry-javaagent.jar"
+//	}
+//	into layout.buildDirectory.dir("agent")
+//}
+//
+//bootJar {
+//	dependsOn copyAgent
+//
+//	archiveFileName = "app.jar"
+//}
 
 
 

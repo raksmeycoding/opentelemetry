@@ -3,44 +3,59 @@ spring:
     name: tracking-opentelemetry
   profiles:
     active: dev
-
+  datasource:
+    hikari:
+      minimum-idle: 5          # minimum idle connections
+      maximum-pool-size: 20    # max connections in pool
+      idle-timeout: 600000     # 10 minutes, how long a connection can sit idle
+      max-lifetime: 1800000    # 30 minutes, max lifetime of a connection
+      connection-timeout: 30000 # 30 seconds, wait for connection
+      leak-detection-threshold: 20000 # 20 seconds, detects leaked connections
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USER:username}
+    password: ${DB_PASSWORD:password}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update  # Changed from 'none' to 'update' to create tables automatically
+    properties:
+      hibernate:
+        format_sql: true
 api:
   version: v1.0.0
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health, metrics, prometheus, trace
-  tracing:
-    propagation:
-      type: W3C #B3 # Or W3C for traceparent
-    sampling:
-      probability: 1.0 # 100% for dev, 0.1 for production
+#management:
+#  tracing:
+#    sampling:
+#      probability: 1 # Sample only 30% of requests
 
-server:
-  port: 9090
-
-# OpenTelemetry Configuration
 otel:
-  traces:
-    exporter: logging
-    sampler: always_on
-  metrics:
-    exporter: none
-  logs:
-    exporter: none
-  service:
-    name: tracking-opentelemetry
   exporter:
     otlp:
-      traces:
-        enabled: false
-      metrics:
-        enabled: false
+      protocol: ${OTEL_EXPORTER_OTLP_PROTOCOL:grpc}
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://otel-collector:4317}
       logs:
-        enabled: false
-  instrumentation:
-    logback-mdc:
-      enabled: true
+        enabled: off
+      traces:
+        enabled: true
+      metrics:
+        enabled: off
+    logging:
+      enabled: on
+      traces:
+        enabled: true
+      metrics:
+        enabled: off
+  traces:
+    sampler:
+      probability: 1
 
+  resource:
+    attributes:
+      deployment.environment: ${DEPLOY_ENV:dev}
+      service:
+        name: ${OTEL_SERVICE_NAME:tracking-opentelemetry}
+
+server:
+  port: 8080

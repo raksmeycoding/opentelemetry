@@ -1,30 +1,32 @@
 package com.raksmey.dev.tracking_opentelemetry.dto;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.Data;
 
-import java.math.BigDecimal;
-import java.time.ZonedDateTime;
+import java.time.LocalDateTime;
 
-
+@Data
 @Entity
 @Table(name = "orders")
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public class Order {
+
     @Id
-    Long id;
-    @Column(name = "customer_id")
-    Long customerId;
-    @Column(name = "order_date")
-    ZonedDateTime orderDate;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "order_id", unique = true, nullable = false)
+    private String orderId;
+
+    @Column(name = "product_id", nullable = false)
+    private String productId;
+
+    @Column(nullable = false)
+    private Integer quantity;
+
+    @Column(name = "order_date", nullable = false)
+    private LocalDateTime orderDate = LocalDateTime.now();
+
     @Column(name = "total_amount")
-    BigDecimal totalAmount;
+    private Double totalAmount;
 }

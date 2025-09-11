@@ -1,7 +1,18 @@
 FROM eclipse-temurin:17-jre
 
-ADD build/libs/app.jar /app.jar
+WORKDIR /app
 
-ADD build/agent/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
+# Copy agent
+COPY build/agent/opentelemetry-javaagent.jar /app/agent/
 
-ENTRYPOINT java -javaagent:/opentelemetry-javaagent.jar -jar /app.jar
+# Copy application
+COPY build/libs/app.jar /app/
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost:8080/actuator/health || exit 1
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-javaagent:/app/agent/opentelemetry-javaagent.jar", "-jar", "app.jar"]
+
