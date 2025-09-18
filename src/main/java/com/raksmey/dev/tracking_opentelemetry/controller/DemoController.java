@@ -1,9 +1,13 @@
 package com.raksmey.dev.tracking_opentelemetry.controller;
 
 
+import com.raksmey.dev.tracking_opentelemetry.UserRspDto;
+import com.raksmey.dev.tracking_opentelemetry.service.OrderService;
+import dev.raksmey.autologging.annotation.NoLogging;
 import io.opentelemetry.instrumentation.annotations.WithSpan;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,12 +23,15 @@ import java.util.concurrent.TimeUnit;
 public class DemoController {
 
     private final Executor asyncExecutor;
+    private final OrderService orderService;
 
-    public DemoController(@Qualifier("async")  Executor asyncExecutor) {
+    public DemoController(@Qualifier("AsyncExecutor") Executor asyncExecutor, OrderService orderService) {
         this.asyncExecutor = asyncExecutor;
+        this.orderService = orderService;
     }
 
     // Production-grade chained endpoint
+    @NoLogging
     @GetMapping("/chain")
     public String chainedEndpoint() {
         log.info("Chained endpoint called - transactionId: {}", generateTransactionId());
@@ -151,6 +158,16 @@ public class DemoController {
         }
     }
 
+    // supplyAsnync
+    // RunAsync
+
+
+    // whenComplete
+    // handle
+
+
+    // exception handling in async
+
     @WithSpan("validate-order")
     private void validateOrder() throws InterruptedException {
         TimeUnit.MILLISECONDS.sleep(100);
@@ -170,4 +187,45 @@ public class DemoController {
     private void sendConfirmation() throws InterruptedException {
         TimeUnit.MILLISECONDS.sleep(80);
     }
+
+
+    @Async("AsyncExecutor")
+    public CompletableFuture<UserRspDto> generateUserAsync() {
+        return orderService.genernateUserAsync();
+    }
+
+
+
+
+    @Async("AsyncExecutor")
+    @WithSpan("perform-async-task")
+    public CompletableFuture<String> performAsyncTask() {
+
+        try {
+            TimeUnit.MILLISECONDS.sleep(80);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        orderService.genernateUserAsync();
+
+        return CompletableFuture.completedFuture("Async Task Completed");
+    }
+
+
+    @WithSpan("perform-async-task")
+    public CompletableFuture<String> performAsyncTask2() {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                TimeUnit.MILLISECONDS.sleep(80);
+                return "Async Task Completed";
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return "Async Task Completed";
+        }, asyncExecutor);
+    }
+
+
+
 }

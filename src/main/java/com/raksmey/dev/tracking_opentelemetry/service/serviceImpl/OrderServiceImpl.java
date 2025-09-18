@@ -1,13 +1,17 @@
 package com.raksmey.dev.tracking_opentelemetry.service.serviceImpl;
 
 
+import com.raksmey.dev.tracking_opentelemetry.UserRspDto;
 import com.raksmey.dev.tracking_opentelemetry.repository.OrderRepository;
 import com.raksmey.dev.tracking_opentelemetry.service.OrderService;
-import com.raksmey.dev.tracking_opentelemetry.util.RandomUserService;
+import dev.raksmey.util.RandomUserUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -15,19 +19,22 @@ import java.util.concurrent.TimeUnit;
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
-    private final RandomUserService randomUserService;
+    private final RandomUserUtil randomUserUtil;
     private final RestTemplate restTemplate;
     private final InventoryService inventoryService;
     private final EmailService emailService;
+    private final Executor asyncExecutor;
+
 
     public OrderServiceImpl(OrderRepository orderRepository,
-                            RandomUserService randomUserService,
-                            RestTemplate restTemplate, InventoryService inventoryService, EmailService emailService) {
+                            RandomUserUtil randomUserUtil,
+                            RestTemplate restTemplate, InventoryService inventoryService, EmailService emailService, @Qualifier("AsyncExecutor") Executor asyncExecutor) {
         this.orderRepository = orderRepository;
-        this.randomUserService = randomUserService;
+        this.randomUserUtil = randomUserUtil;
         this.restTemplate = restTemplate;
         this.inventoryService = inventoryService;
         this.emailService = emailService;
+        this.asyncExecutor = asyncExecutor;
     }
 
     @Override
@@ -209,4 +216,12 @@ public class OrderServiceImpl implements OrderService {
 //            span.end();
 //        }
 //    }
+
+    @Override
+    public CompletableFuture<UserRspDto> genernateUserAsync() {
+        return CompletableFuture.supplyAsync(() -> {
+            log.info("*** Generating user async ***");
+            return new UserRspDto();
+        }, asyncExecutor);
+    }
 }

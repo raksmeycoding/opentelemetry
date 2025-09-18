@@ -25,6 +25,7 @@ spring:
 api:
   version: v1.0.0
 
+
 #management:
 #  tracing:
 #    sampling:
@@ -49,7 +50,7 @@ otel:
         enabled: off
   traces:
     sampler:
-      probability: 1
+      probability: 0.1
 
   resource:
     attributes:
@@ -57,5 +58,13 @@ otel:
       service:
         name: ${OTEL_SERVICE_NAME:tracking-opentelemetry}
 
+
+
+
 server:
   port: 8080
+  tomcat:
+    threads:
+      max: 16
+      max-queue-capacity: 400000
+

@@ -149,6 +149,7 @@
     <logger name="com.raksmey.dev.tracking_opentelemetry" level="DEBUG" />
     <logger name="zipkin2" level="DEBUG" />
     <logger name="brave" level="DEBUG"/>
+    <logger name="dev.raksmey" level="INFO,DEBUG" />
 
 
 

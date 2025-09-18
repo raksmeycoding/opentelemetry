@@ -1,1 +1,8 @@
+raksmey:
+  async:
+    queue-capacity: 500
+  auto-logging:
+    enabled: true
+
+
 

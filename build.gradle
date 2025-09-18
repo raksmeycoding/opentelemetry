@@ -23,6 +23,13 @@ configurations {
 
 repositories {
 	mavenCentral()
+	mavenLocal()
+	maven {
+		url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+		mavenContent {
+			snapshotsOnly()
+		}
+	}
 }
 
 dependencies {
@@ -48,6 +55,9 @@ dependencies {
 //	implementation 'io.opentelemetry.instrumentation:opentelemetry-annotations:2.9.0'
 	implementation("io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter")
 //	implementation 'org.springframework.boot:spring-boot-starter-actuator' // ✅ ADDED
+	implementation 'dev.raksmey:lib.core:1.0.2'
+	implementation "dev.raksmey:spring.core:1.0.2"
+	implementation "dev.raksmey:spring-boot-aop-auto-configuration:1.0.0-SNAPSHOT"
 
 }
 

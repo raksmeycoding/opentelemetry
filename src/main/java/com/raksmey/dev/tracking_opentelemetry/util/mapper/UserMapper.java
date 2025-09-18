@@ -1,21 +1,21 @@
 package com.raksmey.dev.tracking_opentelemetry.util.mapper;
 
 
-import com.raksmey.dev.tracking_opentelemetry.entity.UserEntity;
 import com.raksmey.dev.tracking_opentelemetry.response.UserRspDto;
+import dev.raksmey.dto.UserRandomDto;
 
 public class UserMapper {
 
-    public static UserRspDto fromEntityToUserRspDto(UserEntity entity) {
+    public static  UserRspDto fromEntityToUserRspDto(UserRandomDto userRandomDto) {
         return UserRspDto.builder()
-                .userId(entity.getUserId())
-                .username(entity.getUsername())
-                .phone(entity.getPhone())
-                .email(entity.getEmail())
-                .address(entity.getAddress())
-                .city(entity.getCity())
-                .lastName(entity.getLastName())
-                .firstName(entity.getFirstName())
+                .userId(userRandomDto.getUserId())
+                .username(userRandomDto.getUsername())
+                .phone(userRandomDto.getPhone())
+                .email(userRandomDto.getEmail())
+                .address(userRandomDto.getAddress())
+                .city(userRandomDto.getCity())
+                .lastName(userRandomDto.getLastName())
+                .firstName(userRandomDto.getFirstName())
                 .build();
     }
 }
